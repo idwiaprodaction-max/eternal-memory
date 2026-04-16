@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вечная Память</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Вечная Память</h1>
+    <p>Цифровое сохранение истории через QR-коды на памятниках</p>
+    <nav id="authNav">
+      <button onclick="openModal('login')">Вход</button>
+      <button onclick="openModal('register')">Регистрация</button>
+      <span id="userGreeting" class="hidden"></span>
+      <button id="logoutBtn" class="hidden" onclick="logout()">Выйти</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Сканируйте QR-код на памятнике</h2>
+      <p>Узнайте историю, сохраните память, оставьте виртуальную свечу.</p>
+      <button id="scanBtn" onclick="startScanner()">📷 Сканировать QR</button>
+    </section>
+
+    <section class="info">
+      <h3>Как это работает</h3>
+      <div class="cards">
+        <div class="card"><h4>🔍 Сканирование</h4><p>Наведите камеру на QR-код</p></div>
+        <div class="card"><h4>👤 Доступ</h4><p>Гости видят ФИО и даты. Авторизованные — полное древо и геолокацию.</p></div>
+        <div class="card"><h4>🛡️ Администрирование</h4><p>Управление записями и генерация QR через личный кабинет.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальные окна -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Вход</h3>
+      <input type="text" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPass" placeholder="Пароль">
+      <button onclick="login()">Войти</button>
+      <button class="close" onclick="closeModal('login')">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="registerModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Регистрация</h3>
+      <input type="text" id="regEmail" placeholder="Email">
+      <input type="password" id="regPass" placeholder="Пароль">
+      <button onclick="register()">Создать аккаунт</button>
+      <button class="close" onclick="closeModal('register')">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="reader" class="hidden"></div>
+
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <script src="app.js"></script>
+</body>
+</html>
